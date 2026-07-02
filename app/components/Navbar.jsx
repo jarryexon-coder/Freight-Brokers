@@ -4,6 +4,7 @@ import Link from 'next/link'
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
+  const [dropdownOpen, setDropdownOpen] = useState(false)
 
   return (
     <nav className="bg-blue-900 text-white shadow-lg sticky top-0 z-50">
@@ -23,14 +24,42 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <Link href="/" className="hover:text-yellow-400 transition font-medium">Home</Link>
-            <Link href="/about" className="hover:text-yellow-400 transition font-medium">About</Link>
-            <Link href="/services" className="hover:text-yellow-400 transition font-medium">Services</Link>
-            <Link href="/get-quote" className="hover:text-yellow-400 transition font-medium">Get a Quote</Link>
-            <Link href="/carrier-onboarding" className="hover:text-yellow-400 transition font-medium">Become a Carrier</Link>
-            <Link href="/broker-training" className="hover:text-yellow-400 transition font-medium">Training</Link>
-            <Link href="/contact" className="bg-yellow-500 text-blue-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition">
+          <div className="hidden md:flex items-center space-x-6">
+            <Link href="/" className="hover:text-yellow-400 transition font-medium text-sm">Home</Link>
+            <Link href="/about" className="hover:text-yellow-400 transition font-medium text-sm">About</Link>
+            <Link href="/services" className="hover:text-yellow-400 transition font-medium text-sm">Services</Link>
+            
+            {/* Industries Dropdown */}
+            <div className="relative">
+              <button 
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+                className="hover:text-yellow-400 transition font-medium text-sm flex items-center gap-1"
+              >
+                Industries
+                <svg className={`w-4 h-4 transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              {dropdownOpen && (
+                <div className="absolute top-full left-0 mt-2 w-48 bg-white text-gray-800 rounded-lg shadow-xl overflow-hidden">
+                  <Link href="/industries" className="block px-4 py-2 hover:bg-blue-50 transition">All Industries</Link>
+                  <Link href="/industries#construction" className="block px-4 py-2 hover:bg-blue-50 transition">Construction</Link>
+                  <Link href="/industries#food" className="block px-4 py-2 hover:bg-blue-50 transition">Food & Beverage</Link>
+                  <Link href="/industries#healthcare" className="block px-4 py-2 hover:bg-blue-50 transition">Healthcare</Link>
+                  <Link href="/industries#retail" className="block px-4 py-2 hover:bg-blue-50 transition">Retail</Link>
+                </div>
+              )}
+            </div>
+
+            <Link href="/resources" className="hover:text-yellow-400 transition font-medium text-sm">Resources</Link>
+            <Link href="/blog" className="hover:text-yellow-400 transition font-medium text-sm">Blog</Link>
+            <Link href="/faq" className="hover:text-yellow-400 transition font-medium text-sm">FAQ</Link>
+            <Link href="/testimonials" className="hover:text-yellow-400 transition font-medium text-sm">Testimonials</Link>
+            <Link href="/rate-calculator" className="hover:text-yellow-400 transition font-medium text-sm">Rate Calculator</Link>
+            <Link href="/get-quote" className="hover:text-yellow-400 transition font-medium text-sm">Get a Quote</Link>
+            <Link href="/carrier-onboarding" className="hover:text-yellow-400 transition font-medium text-sm">Become a Carrier</Link>
+            <Link href="/broker-training" className="hover:text-yellow-400 transition font-medium text-sm">Training</Link>
+            <Link href="/contact" className="bg-yellow-500 text-blue-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition text-sm">
               Contact
             </Link>
           </div>
@@ -53,10 +82,16 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden py-4 border-t border-blue-800 space-y-2">
+          <div className="md:hidden py-4 border-t border-blue-800 space-y-2 max-h-[80vh] overflow-y-auto">
             <Link href="/" className="block py-2 px-4 hover:bg-blue-800 rounded transition" onClick={() => setIsOpen(false)}>Home</Link>
             <Link href="/about" className="block py-2 px-4 hover:bg-blue-800 rounded transition" onClick={() => setIsOpen(false)}>About</Link>
             <Link href="/services" className="block py-2 px-4 hover:bg-blue-800 rounded transition" onClick={() => setIsOpen(false)}>Services</Link>
+            <Link href="/industries" className="block py-2 px-4 hover:bg-blue-800 rounded transition" onClick={() => setIsOpen(false)}>Industries</Link>
+            <Link href="/resources" className="block py-2 px-4 hover:bg-blue-800 rounded transition" onClick={() => setIsOpen(false)}>Resources</Link>
+            <Link href="/blog" className="block py-2 px-4 hover:bg-blue-800 rounded transition" onClick={() => setIsOpen(false)}>Blog</Link>
+            <Link href="/faq" className="block py-2 px-4 hover:bg-blue-800 rounded transition" onClick={() => setIsOpen(false)}>FAQ</Link>
+            <Link href="/testimonials" className="block py-2 px-4 hover:bg-blue-800 rounded transition" onClick={() => setIsOpen(false)}>Testimonials</Link>
+            <Link href="/rate-calculator" className="block py-2 px-4 hover:bg-blue-800 rounded transition" onClick={() => setIsOpen(false)}>Rate Calculator</Link>
             <Link href="/get-quote" className="block py-2 px-4 hover:bg-blue-800 rounded transition" onClick={() => setIsOpen(false)}>Get a Quote</Link>
             <Link href="/carrier-onboarding" className="block py-2 px-4 hover:bg-blue-800 rounded transition" onClick={() => setIsOpen(false)}>Become a Carrier</Link>
             <Link href="/broker-training" className="block py-2 px-4 hover:bg-blue-800 rounded transition" onClick={() => setIsOpen(false)}>Training</Link>
